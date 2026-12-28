@@ -1,0 +1,2 @@
+import type { MetadataRoute } from "next"; import { CARREIRAS } from "@/lib/carreiras"; import { GUIAS } from "@/lib/guias"; const B = process.env.NEXT_PUBLIC_SITE ?? "https://social-dev-seven-kappa.vercel.app";
+export default function s(): MetadataRoute.Sitemap { return ["", "/recursos", "/carreiras", "/guias", "/vagas", "/conduta", "/perguntas", "/sobre", "/contato", "/privacidade", "/termos", ...CARREIRAS.map((c) => "/carreiras/" + c.id), ...GUIAS.map((g) => "/guias/" + g.id)].map((u) => ({ url: B + u })); }

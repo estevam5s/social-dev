@@ -1,0 +1,1 @@
+import { notFound } from "next/navigation"; import { eu } from "@/lib/sessao"; import { Moderacao } from "@/components/app/resto"; export default async function P() { if (!(await eu())?.admin) notFound(); return <Moderacao />; }

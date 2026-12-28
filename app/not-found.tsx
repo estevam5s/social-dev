@@ -1,0 +1,2 @@
+import Link from "next/link"; import { Topo } from "@/components/topo"; import { Rodape } from "@/components/site";
+export default function N() { return <><Topo /><main id="c"><section className="esc cb ct"><div className="c"><h1 style={{ margin: "auto" }}>404, linha <span className="m">vazia</span></h1><p className="ld">Este endereço não existe ou mudou na versão nova.</p><p style={{ marginTop: 28 }}><Link className="b y" href="/">Voltar ao início</Link></p></div></section></main><Rodape /></>; }

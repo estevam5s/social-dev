@@ -1,0 +1,10 @@
+export type Cartao = { id: string; usuario: string; nome: string; foto: string | null; cor: number; cargo: string | null; empresa: string | null };
+export type Eu = Cartao & { email: string; cidade: string | null; bio: string | null; github: string | null; linkedin: string | null; site: string | null; habilidades: string[]; admin: boolean; avisos: number; mensagens: number; criado_em: string };
+export type Post = { id: string; texto: string; codigo: string | null; linguagem: string | null; tags: string[]; criado_em: string; editado_em: string | null; autor: Cartao; curtidas: number; comentarios: number; curti: boolean; salvei: boolean; meu: boolean };
+export type Comentario = { id: string; texto: string; criado_em: string; autor: Cartao; meu: boolean };
+export type Trajeto = { id: string; tipo: "trabalho" | "formacao" | "projeto"; titulo: string; lugar: string | null; inicio: string | null; fim: string | null; texto: string | null; link: string | null };
+export type Perfil = Omit<Eu, "email" | "admin" | "avisos" | "mensagens"> & { eu: boolean; sigo: boolean; me_segue: boolean; seguidores: number; seguindo: number; posts: number; trajetoria: Trajeto[] };
+export type Vaga = { id: string; titulo: string; empresa: string; cidade: string | null; modelo: string; contrato: string; nivel: string; faixa: string | null; tags: string[]; link: string; texto: string; criado_em: string; expira_em: string; meu: boolean; autor: Cartao };
+export const TERMOS = "2026-12-28";
+export const LINGUAGENS = ["texto", "javascript", "typescript", "python", "java", "c", "c++", "c#", "go", "rust", "php", "ruby", "kotlin", "swift", "dart", "sql", "html", "css", "bash", "json", "yaml", "alloy"];
+export const CORES = ["#ffd542", "#ff7ce5", "#7df5ee", "#7dffc6", "#d3a4ff", "#ffb07a"];

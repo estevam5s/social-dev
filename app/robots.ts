@@ -1,0 +1,1 @@
+import type { MetadataRoute } from "next"; export default function r(): MetadataRoute.Robots { return { rules: { userAgent: "*", allow: "/", disallow: ["/app", "/api"] }, sitemap: (process.env.NEXT_PUBLIC_SITE ?? "https://social-dev-seven-kappa.vercel.app") + "/sitemap.xml" }; }

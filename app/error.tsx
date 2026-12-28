@@ -1,0 +1,1 @@
+"use client"; export default function E({ reset }: { reset: () => void }) { return <main id="c" className="vz" style={{ padding: "18vh 24px" }}><h1 style={{ fontSize: 44 }}>O serviço falhou agora</h1><p>Nada do que você escreveu antes foi perdido no servidor. Tente de novo em instantes.</p><button className="b" onClick={reset}>Tentar de novo</button></main>; }
