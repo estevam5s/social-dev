@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Acesso } from "@/components/acesso"; import Link from "next/link";
 import { Ap } from "@/components/ap"; import { D1, D2, D3, Estrela, Ic, Mola, Raios } from "@/components/arte"; import { Faq, Final } from "@/components/site";
 import { CARREIRAS } from "@/lib/carreiras"; import { FAQ, GUIAS } from "@/lib/guias";
 const No = ({ c, t }: { c: string; t: string }) => <span className="no"><span className="av" style={{ width: 28, height: 28, background: c, fontSize: 12 }}>{t[0]}</span>{t}</span>;
@@ -7,7 +7,7 @@ export default function P() {
     <section className="esc"><div className="c"><div className="cp1"><div>
       <h1>código<br /><span className="m">gente</span><br />carreira</h1>
       <p className="ld">Publique o que está construindo, tire dúvidas em salas abertas e converse com quem trabalha na área em que você quer entrar.</p>
-      <div className="ac"><Link className="b y" href="/cadastro">Criar minha conta</Link><Link className="b o" href="/recursos">Ver como funciona</Link></div></div>
+      <div className="ac"><Acesso className="b y" dentro="Abrir o painel" /><Link className="b o" href="/recursos">Ver como funciona</Link></div></div>
       <div className="jan" role="img" aria-label="Exemplo da tela do SocialDev, com publicações e respostas"><Raios className="risco" /><aside>{["Início", "Pessoas", "Mensagens", "Salas", "Vagas", "Carreiras"].map((x, i) => <span key={x} className={i ? "" : "on"}>{x}</span>)}</aside><div className="mio">
         <b style={{ fontSize: 18 }}>Exemplo de conversa</b>
         <div className="cartinha"><div className="quem"><span className="av" style={{ width: 34, height: 34, background: "#fff" }}>A</span><span>Quem pergunta<small>Primeiros passos</small></span></div><p style={{ marginTop: 10 }}>Por que esta soma dá texto em vez de número?</p><pre>{`const a = "2";\nconsole.log(a + 2); // "22"`}</pre></div>
@@ -26,6 +26,6 @@ export default function P() {
     <section className="esc" style={{ overflow: "clip" }}><div className="c pil s"><div><h2>Guias <span className="m">curtos</span> para a hora do aperto.</h2><p className="ld">Portfólio, currículo, entrevista e o primeiro pull request, em leituras de até seis minutos.</p><p style={{ marginTop: 28 }}><Link className="b y" href="/guias">Abrir os guias</Link></p><Mola cor="#fff" className="mola" style={{ width: 62, marginTop: 40 }} /></div><div className="pilha">{GUIAS.slice(0, 4).map((g, i) => <article key={g.id} style={{ background: g.cor, top: 110 + i * 22 }}><small>{g.min} minutos</small><h3 style={{ fontSize: 32, margin: "8px 0 12px" }}>{g.nome}</h3><p>{g.resumo}</p><p style={{ marginTop: 22 }}><Link href={`/guias/${g.id}`}><b>Ler o guia</b></Link></p></article>)}</div></div></section>
     <section className="s"><div className="c ct"><Ap><p className="k">Para quem é</p><h2>Três jeitos de usar</h2></Ap><Ap className="g3 mt" style={{ textAlign: "left" }}>{([["#12c9a0", "Quem está começando", ["Sala de primeiros passos", "Trilhas com a base de cada área", "Ideias de projeto para o portfólio"]], ["#f0bd00", "Quem já trabalha na área", ["Trocar solução com código", "Publicar vaga da sua equipe", "Acompanhar quem você admira"]], ["#f51ac5", "Quem ensina", ["Abrir uma sala para a turma", "Responder dúvidas em público", "Guardar as melhores respostas"]]] as [string, string, string[]][]).map(([c, t, l]) => <div className="bd" style={{ borderColor: c }} key={t}><h3 style={{ fontSize: 28 }}>{t}</h3><ul>{l.map((x) => <li key={x}>{x}</li>)}</ul></div>)}</Ap></div></section>
     <section className="s" style={{ paddingTop: 0 }}><div className="c fq"><div><p className="k">Perguntas</p><h2>Antes de entrar</h2><p style={{ marginTop: 26 }}><Link className="b" href="/perguntas">Ver todas</Link></p></div><Faq itens={FAQ.slice(0, 5)} /></div></section>
-    <Final t={<>Comece com uma <span className="m">pergunta.</span></>} p="A conta leva um minuto e pede só o necessário: nome, usuário, e-mail e senha." />
+    <Final t={<>Comece com uma <span className="m">pergunta.</span></>} p="Suas salas, conversas e publicações ficam no painel. Entre e continue de onde parou." />
   </>;
 }
