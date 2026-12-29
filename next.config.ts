@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-const csp = ["default-src 'self'", "script-src 'self' 'unsafe-inline'" + (process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""), "style-src 'self' 'unsafe-inline'", "img-src 'self' data:", "font-src 'self' data:", "connect-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'"].join("; ");
+const csp = ["default-src 'self'", "script-src 'self' 'unsafe-inline' https://sistemas.estevamsouza.com.br" + (process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""), "style-src 'self' 'unsafe-inline'", "img-src 'self' data: https://sistemas.estevamsouza.com.br", "font-src 'self' data:", "connect-src 'self' https://sistemas.estevamsouza.com.br", "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'"].join("; ");
 const config: NextConfig = {
   poweredByHeader: false,
   async redirects() {
