@@ -1,1 +1,0 @@
-import { redirect } from "next/navigation"; import { eu } from "@/lib/sessao"; import { Conta } from "@/components/conta"; export const metadata = { title: "Criar conta" }; export const dynamic = "force-dynamic"; export default async function P() { if (await eu().catch(() => null)) redirect("/app"); return <Conta novo />; }

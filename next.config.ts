@@ -3,7 +3,7 @@ const csp = ["default-src 'self'", "script-src 'self' 'unsafe-inline'" + (proces
 const config: NextConfig = {
   poweredByHeader: false,
   async redirects() {
-    return [["/auth", "/entrar"], ["/contacts", "/app/pessoas"], ["/notifications", "/app/avisos"], ["/messages", "/app/mensagens"], ["/dev-chat", "/app/salas"], ["/jobs", "/vagas"], ["/configurations", "/app/ajustes"], ["/help", "/perguntas"], ["/analytics", "/app/numeros"], ["/career-guide", "/carreiras"], ["/profile/:id", "/app/pessoas"]].map(([source, destination]) => ({ source, destination, permanent: true }));
+    return [["/auth", "/entrar"], ["/cadastro", "/entrar"], ["/contacts", "/app/pessoas"], ["/notifications", "/app/avisos"], ["/messages", "/app/mensagens"], ["/dev-chat", "/app/salas"], ["/jobs", "/vagas"], ["/configurations", "/app/ajustes"], ["/help", "/perguntas"], ["/analytics", "/app/numeros"], ["/career-guide", "/carreiras"], ["/profile/:id", "/app/pessoas"]].map(([source, destination]) => ({ source, destination, permanent: source !== "/cadastro" }));
   },
   async headers() {
     return [{ source: "/(.*)", headers: [

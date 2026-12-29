@@ -1,6 +1,6 @@
 <p align="center"><img src="app/icon.svg" width="84" alt=""></p>
 <h1 align="center">SocialDev</h1>
-<p align="center">Rede social em português para quem desenvolve, desenha e aprende tecnologia.<br><a href="https://social-dev-seven-kappa.vercel.app">social-dev-seven-kappa.vercel.app</a></p>
+<p align="center">Rede social em português para quem desenvolve, desenha e aprende tecnologia.<br><a href="https://social.ltdestacio.com.br">social.ltdestacio.com.br</a></p>
 
 ## O que tem
 

@@ -21,16 +21,8 @@ const donoPost = async (p: string) => { const [x] = await ler("posts", { id: p }
 const corpoPost = (d: D) => { const codigo = opc(d.codigo, "Código", 6000); const texto = txt(d.texto, "Texto", 2000); const t = [...texto.matchAll(/#([\p{L}\d_-]{2,30})/gu)].map((m) => m[1]); return { texto, codigo, linguagem: codigo ? de(d.linguagem || "texto", LINGUAGENS, "a linguagem") : null, tags: lista([...lista(d.tags, 5), ...t], 5) }; };
 
 const abertas: Record<string, (d: D) => Promise<unknown>> = {
-  async cadastro(d) {
-    if (d.empresa_site) return { ok: true };
-    await pode("cad:" + (await ip()), 5, 3600);
-    const nome = txt(d.nome, "Nome", 60, 2); const usuario = String(d.usuario ?? "").trim().toLowerCase().replace(/^@/, "");
-    if (!/^[a-z0-9_]{3,20}$/.test(usuario)) throw new Aviso("Usuário: de 3 a 20 letras minúsculas, números ou _.");
-    if (["admin", "socialdev", "suporte", "equipe", "moderacao", "root"].includes(usuario)) throw new Aviso("Esse usuário é reservado.");
-    const e = email(d.email); const s = senhaNova(d.senha); if (d.aceite !== true) throw new Aviso("É preciso aceitar os termos e o código de conduta."); if (d.idade !== true) throw new Aviso("O SocialDev é para pessoas com 16 anos ou mais.");
-    try { const [u] = await por("usuarios", { nome, usuario, email: e, senha: await guardaSenha(s), cor: Math.floor(Math.random() * 6), aceite_versao: TERMOS }); await abre(u.id); return { ok: true }; }
-    catch (x) { if (x instanceof ErroBanco && x.codigo === "23505") throw new Aviso(x.message.includes("usuario") ? "Esse usuário já existe. Tente outro." : "Não foi possível criar a conta com esses dados. Se você já tem uma, entre.", 409); throw x; }
-  },
+  /** Fechado pelo dono em 28/12/2026: contas novas só pela moderação. A versão com formulário está no histórico do Git. */
+  async cadastro() { throw new Aviso("O cadastro está fechado. Quem já tem conta pode entrar.", 403); },
   async entrar(d) {
     const e = String(d.email ?? "").trim().toLowerCase().slice(0, 160); const i = await ip(); await pode("ent:" + i, 20, 900); await pode("ent:" + e, 8, 900);
     const [u] = await ler("usuarios", e.includes("@") ? { email: e } : { usuario: e.replace(/^@/, "") }, "id,senha,bloqueado");
