@@ -17,9 +17,3 @@ export function useSessao() {
 export function Acesso({ className, fora = "Entrar", dentro = "Painel" }: { className?: string; fora?: string; dentro?: string }) {
   const on = useSessao(); return <Link className={className} href={on ? "/app" : "/entrar"}>{on ? dentro : fora}</Link>;
 }
-/** Aparece no meio, embaixo, depois da primeira tela. */
-export function AoTopo() {
-  const [v, setV] = useState(false);
-  useEffect(() => { const f = () => setV(scrollY > innerHeight * 0.8); f(); addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f); }, []);
-  return <button type="button" className={"tpo" + (v ? " on" : "")} tabIndex={v ? 0 : -1} aria-hidden={!v} onClick={() => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>Voltar ao topo</button>;
-}

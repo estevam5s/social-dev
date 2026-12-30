@@ -48,4 +48,3 @@ svg,img{display:block;max-width:100%}a{color:inherit}button,input,select,textare
 .den button{background:none;border:0;text-decoration:underline;cursor:pointer;font-size:12px;padding:0}.pt .ax a.on{color:#c4009b}fieldset.cx{min-width:0}
 @media(max-width:520px){.tp .in>.b{margin-left:auto}.bl .rab{display:none}.env .b{padding:0 14px}}
 
-.tpo{position:fixed;left:50%;bottom:26px;z-index:38;display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 20px 0 16px;border:0;border-radius:99px;background:var(--y);color:#111;font:inherit;font-size:15px;font-weight:700;cursor:pointer;opacity:0;pointer-events:none;transform:translate(-50%,22px);transition:opacity .25s,transform .25s,background .2s;box-shadow:0 0 0 3px var(--n)}.tpo svg{width:18px}.tpo.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}.tpo:hover{background:#ffe07a}@media print{.tpo{display:none}}
